@@ -64,8 +64,11 @@ private:
         case NodeKind::Div:
             out_ << "   div a0, a0, t0\n";
             break;
+        case NodeKind::Mod:
+            out_ << "   rem a0, a0, t0\n";
+            break;
         default:
-            throw std::runtime_error("CodeGen error: unknow node kind");
+            throw std::runtime_error("CodeGen error: unknown node kind");
         }
 
     }

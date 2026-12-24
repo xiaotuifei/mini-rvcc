@@ -12,7 +12,7 @@ public:
     Parser(const std::vector<Token>& tokens, AstArena& arena) : tokens_(tokens), arena_(arena) {}
 
     // expr = add
-    Node* parse_expr() {return parse_add();};
+    Node* parse_expr() {return parse_add();}
 
     void expect_eof() const {
         if(peek().kind != TokenKind::Eof) {
@@ -54,15 +54,18 @@ private:
         }
     }
 
-    // mul = unary ( ("*" | "/") unary )*
+    // mul = unary ( ("*" | "/" | "%") unary )*
     Node* parse_mul() {
         Node* node = parse_unary();
         while(true) {
             if (match(TokenKind::Star)) {
                 node = arena_.make_binary(NodeKind::Mul, node, parse_unary());
             } else if (match(TokenKind::Slash)) {
-                node = arena_.make_binary(NodeKind::Div, node ,parse_unary());
-            } else {
+                node = arena_.make_binary(NodeKind::Div, node, parse_unary());
+            } else if (match(TokenKind::Percent)) {
+                node = arena_.make_binary(NodeKind::Mod, node, parse_unary());
+            }
+            else {
                 return node;
             }
         }

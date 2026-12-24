@@ -41,6 +41,8 @@ std::vector<Token> tokenize(std::string_view src) {
         case '/': push_single(TokenKind::Slash); break;
         case '(': push_single(TokenKind::LParen); break;
         case ')': push_single(TokenKind::RParen); break;
+        case '%': push_single(TokenKind::Percent); break;
+        
         default:
             throw std::runtime_error("Lexer error: unexpected char '" + 
                                     std::string(1, src[i]) + "' at pos " +

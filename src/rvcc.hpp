@@ -15,6 +15,7 @@ enum class TokenKind {
     Minus,
     Star,
     Slash,
+    Percent,
     LParen,
     RParen,
     Eof,
@@ -33,6 +34,7 @@ enum class NodeKind {
     Sub,
     Mul,
     Div,
+    Mod,
     Neg,
 };
 
@@ -47,7 +49,7 @@ class AstArena {
 public:
     Node* make_num(int64_t val) {
         return &nodes_.emplace_back(Node{NodeKind::Num, nullptr, nullptr, val});
-    };
+    }
 
     Node* make_unary(NodeKind kind, Node* operand) {
         return &nodes_.emplace_back(Node{kind, operand, nullptr, 0});

@@ -1,5 +1,5 @@
 build/
 tmp
-tmp.S
+tmp.s
 hello42
 hello42.S
